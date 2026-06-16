@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Study Planner</title>
+
+    <!-- Google Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- CSS File -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+
+      <h1>📚 Student Study Planner</h1>
+
+      <button id="themeToggle"
+        onclick="toggleTheme()">
+       🌙 Dark Mode
+      </button>
+
+      <p style="text-align:center; margin-bottom:20px;">
+               Plan Smart. Study Better.
+      </p>
+
+     <div class="dashboard">
+
+      <div class="card">
+        <h3>Total</h3>
+        <p id="totalTasks">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Completed</h3>
+        <p id="completedTasks">0</p>
+      </div>
+
+      <div class="card">
+        <h3>Pending</h3>
+        <p id="pendingTasks">0</p>
+      </div>
+
+  </div>
+
+    <div class="progress-container">
+      <div id="progressBar"></div>
+    </div>
+
+    <p class="progress-text">
+        Progress: <span id="progressPercent">0%</span>
+    </p>
+   
+    <div class="streak-box">
+        🔥 Study Streak:
+        <span id="streakCount">0</span> days
+     </div>
+
+        <div class="form-container">
+
+            <input type="text"
+                   id="subject"
+                   placeholder="📘 Enter Subject Name">
+
+            <input type="text"
+                   id="task"
+                   placeholder="📝 Enter Task">
+
+            <label>Start Date</label>
+            <input type="date"
+                   id="startDate">
+
+            <label>End Date</label>
+            <input type="date"
+                   id="endDate">
+
+            <label>Reminder Date & Time</label>
+            <input type="datetime-local"
+                   id="reminderTime">
+
+            <label>Priority</label>
+            <select id="priority">
+             <option value="High">🔴 High</option>
+             <option value="Medium">🟡 Medium</option>
+             <option value="Low">🟢 Low</option>
+            </select>
+
+            <input type="text"
+                   id="reminderMsg"
+                   placeholder="🔔 Enter Reminder Message">>
+
+            <button onclick="addTask()">
+                 Add Task
+            </button>
+             
+            <button onclick="exportData()">
+                📥 Export Data
+            </button>
+
+        </div>
+
+        <hr>
+
+        <h2>Your Tasks</h2>
+
+        <ul id="taskList"></ul>
+        <h2>📅 Calendar View</h2>
+        <div class="ai-box">
+           🤖 AI Suggestion:
+        <p id="aiSuggestion">
+           Add a task to get study advice.
+        </p>
+      </div>
+
+        <div id="calendarView"></div>
+        <h2>📊 Subject Analytics</h2>
+
+        <div id="subjectAnalytics"></div>
+        <h2>🍅 Pomodoro Timer</h2>
+
+      <div class="pomodoro-box">
+      <h1 id="timer">25:00</h1>
+
+     <button onclick="startTimer()">
+         ▶ Start
+     </button>
+
+     <button onclick="pauseTimer()">
+         ⏸ Pause
+     </button>
+
+     <button onclick="resetTimer()">
+         🔄 Reset
+     </button>
+     </div>
+
+        </div>
+
+    <!-- JavaScript File -->
+    <script src="script.js"></script>
+
+</body>
+</html>
